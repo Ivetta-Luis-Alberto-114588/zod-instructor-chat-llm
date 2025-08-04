@@ -1,0 +1,20 @@
+flowchart LR
+    User[Usuario] --> |"Query en lenguaje natural"| API["API (Express)"]
+    API --> Router["query.routes.ts"]
+    Router --> LLM["llm.ts\n(Gemini AI)"]
+    Router --> DB["database.ts\n(MongoDB)"]
+    LLM --> |"Genera consulta MongoDB"| Router
+    DB --> |"Schema & Conexión"| Router
+    Router --> |"Respuesta estructurada"| API
+    API --> |"JSON"| User
+
+    subgraph "Librería Instructor"
+        LLM --> Instructor["Instructor.js"]
+        Instructor --> |"Validación con Zod"| Schema["Schema Zod"]
+        Schema --> |"Estructura JSON válida"| LLM
+    end
+
+    subgraph "Base de datos"
+        DB --> MongoDB[("MongoDB Atlas")]
+        MongoDB --> |"Datos"| DB
+    end
